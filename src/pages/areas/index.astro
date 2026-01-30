@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const title = "Areas | Regis Compliance";
+const description = "Coverage across London boroughs (within ~7 miles of W1C), plus Essex, Bedfordshire (Bedford) and Chigwell area.";
+---
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Service areas</h1>
+      <p>We cover London, Essex and Bedfordshire, with responsive call‑outs and planned programmes for multi‑site clients.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid">
+      <article class="card">
+        <h2>London</h2>
+        <p>All London boroughs within roughly a 7‑mile radius of W1C (Central London).</p>
+      </article>
+      <article class="card">
+        <h2>Essex</h2>
+        <p>Including Chigwell and surrounding areas (approx. 5 miles).</p>
+      </article>
+      <article class="card">
+        <h2>Bedfordshire</h2>
+        <p>Bedford and nearby towns (approx. 5 miles from Bedford town centre).</p>
+      </article>
+    </div>
+
+    <div class="wrap" style="margin-top:18px">
+      <p class="muted">Need coverage outside these areas? Message us and we’ll confirm availability.</p>
+    </div>
+  </section>
+</BaseLayout>

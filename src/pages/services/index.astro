@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Services | Regis Compliance";
+const description = "EICR, emergency lighting testing, fire alarm testing (where required), remedials, planned maintenance support and audit-ready close-out packs.";
+---
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <h1>Services</h1>
+    <p>Procurement-ready inspection & testing with consistent reporting and structured close-out packs.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Core services</h2>
+    <div class="cards">
+      <a class="card" href="/services/eicr-inspections/"><strong>EICR inspections</strong><span>Clear defect schedules and estate reporting.</span></a>
+      <a class="card" href="/services/emergency-lighting-testing/"><strong>Emergency lighting testing</strong><span>Structured compliance records.</span></a>
+      <a class="card" href="/services/fire-alarm-testing/"><strong>Fire alarm testing</strong><span>Where required, with clear records.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Delivery & close-out</h2>
+    <div class="cards">
+      <a class="card" href="/services/close-out-packs/"><strong>Close-out packs</strong><span>Audit-ready handover.</span></a>
+      <a class="card" href="/services/remedial-works/"><strong>Remedials & certification</strong><span>Aligned to defects.</span></a>
+      <a class="card" href="/services/planned-maintenance/"><strong>Planned maintenance (PPM)</strong><span>Repeatable programmes for estates.</span></a>
+    </div>
+  </section>
+</BaseLayout>

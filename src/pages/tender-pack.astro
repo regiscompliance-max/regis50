@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Tender Pack | Regis Compliance";
+const description =
+  "Procurement documentation for Regis Compliance: capability, delivery approach and example outputs. Book a site survey for EICR, emergency lighting and fire alarm testing (where required).";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Tender Pack",
+  "url": "https://www.regiscompliance.com/tender-pack/"
+};
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>Tender Pack</h1>
+    <p>Procurement-ready documentation and delivery approach for estates and multi-site programmes.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/services/">View services</a>
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <h2>What’s included</h2>
+      <ul>
+        <li><strong>Delivery approach:</strong> scope, access planning, reporting structure, close-out.</li>
+        <li><strong>Service coverage:</strong> EICR, emergency lighting, fire alarm testing (where required).</li>
+        <li><strong>Documentation:</strong> clear defect schedules and audit-ready close-out packs.</li>
+        <li><strong>Programme support:</strong> consistent reporting for single or multi-site delivery.</li>
+      </ul>
+
+      <h3 style="margin-top:18px">Downloads</h3>
+      <p class="hint">Add PDFs into <code>/public/downloads/</code> and keep these URLs stable.</p>
+
+      <div class="downloads">
+        <a class="download" href="/downloads/regis-capability-statement.pdf" download>Capability Statement (PDF)</a>
+        <a class="download" href="/downloads/example-eicr-output.pdf" download>Example EICR Output (PDF)</a>
+        <a class="download" href="/downloads/example-close-out-pack.pdf" download>Example Close-Out Pack (PDF)</a>
+        <a class="download" href="/downloads/insurance-and-accreditations.pdf" download>Insurance & Accreditations (PDF)</a>
+      </div>
+    </div>
+
+    <div>
+      <h2>Quick enquiry (tenders & programmes)</h2>
+      <p class="hint">Short form — paste postcodes/addresses in notes for multi-site.</p>
+
+      <form id="tenderForm" class="form">
+        <label class="hp">
+          Company website (leave blank)
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+
+        <input type="hidden" name="source" value="Tender Pack" />
+
+        <label>Name *<input name="name" required /></label>
+        <label>Organisation / Company <input name="company" /></label>
+        <label>Email *<input name="email" type="email" required /></label>
+        <label>Phone <input name="phone" /></label>
+
+        <fieldset class="fieldset">
+          <legend>Services required *</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="services" value="EICR" required /> EICR</label>
+            <label><input type="checkbox" name="services" value="Emergency lighting" /> Emergency lighting</label>
+            <label><input type="checkbox" name="services" value="Fire alarm (where required)" /> Fire alarm</label>
+            <label><input type="checkbox" name="services" value="Close-out pack" /> Close-out pack</label>
+          </div>
+          <p class="hint">Tick at least one.</p>
+        </fieldset>
+
+        <label>
+          Notes / scope / locations *
+          <textarea name="message" required rows="5" placeholder="Example: 12 sites, mixed estate; start Feb; need consistent defect schedules + close-out packs. Include postcodes if available."></textarea>
+        </label>
+
+        <label class="consent"><input type="checkbox" name="consent" required /> I consent to being contacted about this enquiry. *</label>
+
+        <button class="btn" type="submit">Send enquiry</button>
+        <p id="tenderStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    const form = document.getElementById("tenderForm");
+    const statusEl = document.getElementById("tenderStatus");
+    const serviceChecks = [...form.querySelectorAll('input[type="checkbox"][name="services"]')];
+
+    const syncRequired = () => {
+      const any = serviceChecks.some(c => c.checked);
+      serviceChecks.forEach(c => (c.required = !any));
+    };
+    serviceChecks.forEach(c => c.addEventListener("change", syncRequired));
+    syncRequired();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Sending…";
+
+      const hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value.trim()) {
+        statusEl.textContent = "Thanks — we’ll be in touch.";
+        form.reset();
+        return;
+      }
+
+      const data = new FormData(form);
+      const payload = {
+        name: data.get("name"),
+        company: data.get("company"),
+        email: data.get("email"),
+        phone: data.get("phone"),
+        services: data.getAll("services"),
+        message: data.get("message"),
+        consent: data.get("consent") === "on",
+        source: data.get("source") || "Tender Pack"
+      };
+
+      try {
+        const r = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!r.ok) throw new Error("Request failed");
+        statusEl.textContent = "Sent. We’ll confirm scope and next steps.";
+        form.reset();
+        syncRequired();
+      } catch (err) {
+        statusEl.textContent = "Couldn’t send right now. Please try again shortly.";
+      }
+    });
+  </script>
+</BaseLayout>

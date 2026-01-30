@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Planned maintenance support (PPM) | Regis Compliance";
+const description =
+  "Planned compliance support for estates and portfolios: repeatable reporting, scheduled visits and structured close-out packs for EICR, emergency lighting and fire alarms (where required).";
+
+const faqs = [
+  { q: "Can you support ongoing compliance cycles across a portfolio?", a: "Yes. We support repeat programmes with consistent formats and structured close-out documentation." },
+  { q: "Do you provide programme summaries for FM reporting?", a: "Yes. We can provide an estate/programme summary view alongside site-level packs." },
+  { q: "Can you align multiple compliance services in one programme?", a: "Where practical, yes, while keeping outputs clearly separated for records." }
+];
+
+const schema = [
+  { "@context":"https://schema.org","@type":"Service","name":"Planned maintenance support (PPM)","provider":{"@type":"Organization","name":"Regis Compliance","url":"https://www.regiscompliance.com"},"areaServed":["London","Essex","Bedfordshire"],"serviceType":["Planned maintenance","Compliance programmes","Portfolio reporting"] },
+  { "@context":"https://schema.org","@type":"FAQPage","mainEntity": faqs.map(f => ({ "@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}})) }
+];
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>Planned compliance support for estates and portfolios</h1>
+    <p>Repeatable delivery: scheduled visits, consistent reporting, clear defect schedules and close-out packs designed for audits and planned works.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <h2>What you get</h2>
+      <ul>
+        <li>Programme planning and access coordination</li>
+        <li>Consistent reporting across sites and cycles</li>
+        <li>Defect schedules supporting planned works</li>
+        <li>Structured close-out packs for audits</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How we run a programme</h2>
+      <ol>
+        <li><strong>Mobilisation:</strong> confirm scope, reporting format and outputs.</li>
+        <li><strong>Scheduling:</strong> build access plan and programme calendar.</li>
+        <li><strong>Delivery:</strong> consistent methods and documentation.</li>
+        <li><strong>Close-out:</strong> site packs plus optional summary.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQs</h2>
+    <dl class="faq">
+      {faqs.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+    </dl>
+  </section>
+</BaseLayout>

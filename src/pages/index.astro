@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Regis Compliance | Procurement-ready EICR, emergency lighting & fire alarm testing";
+const description =
+  "Procurement-ready electrical compliance for contractors, FM partners, housing associations and public-sector estates. EICR, emergency lighting, fire alarm testing where required, remedials and audit-ready close-out packs.";
+
+const schema = [
+  { "@context": "https://schema.org", "@type": "WebSite", "name": "Regis Compliance", "url": "https://www.regiscompliance.com" }
+];
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>Electrical compliance built for procurement and audits</h1>
+    <p>
+      We deliver inspection & testing with clear defect schedules, consistent reporting for single or multi-site programmes,
+      and structured close-out packs that support audits, compliance cycles and planned works.
+    </p>
+
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+
+    <div class="badges">
+      <span class="badge">Consistent reporting</span>
+      <span class="badge">Clear defect schedules</span>
+      <span class="badge">Audit-ready close-out</span>
+      <span class="badge">Single + multi-site</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Core services</h2>
+    <p>Delivered with procurement-ready documentation and structured handover packs.</p>
+    <div class="cards">
+      <a class="card" href="/services/eicr-inspections/"><strong>EICR inspections</strong><span>Estate and portfolio reporting.</span></a>
+      <a class="card" href="/services/emergency-lighting-testing/"><strong>Emergency lighting testing</strong><span>Structured records for compliance cycles.</span></a>
+      <a class="card" href="/services/fire-alarm-testing/"><strong>Fire alarm testing</strong><span>Where required, with clear records.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where we cover</h2>
+    <div class="cards">
+      <a class="card" href="/areas/london/"><strong>London</strong><span>Borough coverage within ~7 miles of W1C.</span></a>
+      <a class="card" href="/areas/essex/chigwell-radius/"><strong>Essex</strong><span>Within ~5 miles of Chigwell.</span></a>
+      <a class="card" href="/areas/bedfordshire/bedford-radius/"><strong>Bedfordshire</strong><span>Within ~5 miles of Bedford town centre.</span></a>
+    </div>
+    <p class="minor-links">Prefer hubs? <a href="/areas/essex/">Essex hub</a> · <a href="/areas/bedfordshire/">Bedfordshire hub</a></p>
+  </section>
+
+  <section>
+    <h2>Close-out packs that make audits easier</h2>
+    <p>Structured handovers designed for audits, compliance cycles and planned works.</p>
+    <div class="cards">
+      <a class="card" href="/services/close-out-packs/"><strong>Close-out packs</strong><span>Audit-ready handover.</span></a>
+      <a class="card" href="/services/remedial-works/"><strong>Remedials & certification</strong><span>Aligned to defect schedules.</span></a>
+      <a class="card" href="/tender-pack/"><strong>Tender Pack</strong><span>Procurement docs + example outputs.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sectors we support</h2>
+    <div class="cards">
+      <a class="card" href="/sectors/facilities-management/"><strong>Facilities Management</strong><span>Portfolio delivery and consistent formats.</span></a>
+      <a class="card" href="/sectors/housing-providers/"><strong>Housing providers</strong><span>Managed blocks and estate programmes.</span></a>
+      <a class="card" href="/sectors/public-buildings/"><strong>Public buildings</strong><span>Audit trails and governance.</span></a>
+      <a class="card" href="/sectors/education/"><strong>Education</strong><span>Access planning and constraints.</span></a>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Book a site survey</h2>
+    <p>Tell us the site type, number of locations, access constraints and reporting requirements — we’ll confirm scope and next steps.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/services/">View services</a>
+    </p>
+  </section>
+</BaseLayout>

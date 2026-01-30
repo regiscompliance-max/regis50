@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "EICR inspections | Regis Compliance";
+const description = "EICR inspections delivered with clear defect schedules, consistent reporting and audit-ready close-out packs for estates and programmes.";
+const faqs = [{q:"Can you deliver EICR programmes for multi-site estates?",a:"Yes. We deliver consistent outputs per site and can support programme reporting where required."},{q:"Do you provide defect schedules suitable for planned works?",a:"Yes. Defects are presented clearly and consistently to support triage, budgeting and planned remedials."},{q:"Can remedials be included?",a:"Where instructed, yes. We can quote and deliver remedials aligned to the defect schedule with close-out evidence."}];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "EICR inspections",
+    "provider": {"@type":"Organization","name":"Regis Compliance","url":"https://www.regiscompliance.com"},
+    "areaServed": ["London","Essex","Bedfordshire"],
+    "serviceType": ["EICR inspections"]
+  },
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity": faqs.map((f) => ({
+      "@type":"Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type":"Answer","text": f.a }
+    }))
+  }
+];
+
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>EICR inspections</h1>
+    <p>EICR inspections delivered with clear defect schedules, consistent reporting and audit-ready close-out packs for estates and programmes.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <h2>What we deliver</h2>
+      <ul>
+        <li><strong>Consistent reporting</strong> across single and multi-site programmes</li>
+<li><strong>Clear defect schedules</strong> to support triage and planned works</li>
+<li><strong>Structured close-out packs</strong> suitable for audits and compliance cycles</li>
+<li><strong>Programme delivery support</strong> for access planning and mobilisation</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Designed for procurement</h2>
+      <ol>
+        <li><strong>Scope & access:</strong> confirm premises, constraints and reporting requirements.</li>
+        <li><strong>Delivery:</strong> consistent inspection/testing methods across sites.</li>
+        <li><strong>Defect schedules:</strong> clear outputs supporting triage and planned works.</li>
+        <li><strong>Close-out:</strong> structured handover suitable for audits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related</h2>
+    <div class="cards">
+      <a class="card" href="/services/close-out-packs/"><strong>Close-out packs</strong><span>Audit-ready handover</span></a>
+      <a class="card" href="/areas/"><strong>Areas</strong><span>London / Essex / Bedfordshire</span></a>
+      <a class="card" href="/contact/"><strong>Book a site survey</strong><span>Confirm scope & next steps</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQs</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <>
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+</BaseLayout>

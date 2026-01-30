@@ -1,0 +1,36 @@
+---
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Schema from "../components/Schema.astro";
+import { siteWideSchema } from "../data/siteSchema.js";
+
+const { title, description, canonical, noindex = false, schema } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, "https://www.regiscompliance.com").toString();
+const mergedSchema = [
+  ...siteWideSchema(),
+  ...(Array.isArray(schema) ? schema : schema ? [schema] : [])
+];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <Nav />
+    <main><slot /></main>
+    <Footer />
+    <Schema json={mergedSchema} />
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Page not found | Regis Compliance";
+const description = "The page you’re looking for doesn’t exist. Return to Regis Compliance home, services or contact.";
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <h1>Page not found</h1>
+    <p>
+      The link may be outdated or the page may have moved. Use the links below to get back on track.
+    </p>
+    <div class="cards" style="margin-top:14px">
+      <a class="card" href="/"><strong>Home</strong><span>Overview + quick links</span></a>
+      <a class="card" href="/services/"><strong>Services</strong><span>EICR, emergency lighting, fire alarm testing</span></a>
+      <a class="card" href="/contact/"><strong>Contact</strong><span>Book a site survey</span></a>
+    </div>
+  </section>
+</BaseLayout>

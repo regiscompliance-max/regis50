@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import places from "../../../../data/bedford-5mi.json";
+
+const slugify = (s) =>
+  s.toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+
+export async function getStaticPaths() {
+  return places.map((name) => ({
+    params: { place: slugify(name) },
+    props: { name }
+  }));
+}
+
+const { name } = Astro.props;
+
+const title = `EICR & compliance in ${name} (Bedford radius) | Regis Compliance`;
+const description =
+  `EICR, emergency lighting testing and fire alarm testing (where required) in ${name} within ~5 miles of Bedford town centre. Audit-ready close-out packs and consistent reporting.`;
+---
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <h1>Electrical compliance in {name}</h1>
+    <p>Within ~5 miles of Bedford town centre. Procurement-ready inspection & testing with consistent reporting and structured close-out packs.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Services in {name}</h2>
+    <div class="cards">
+      <a class="card" href="/services/eicr-inspections/"><strong>EICR</strong><span>Defect schedules</span></a>
+      <a class="card" href="/services/emergency-lighting-testing/"><strong>Emergency lighting</strong><span>Structured records</span></a>
+      <a class="card" href="/services/fire-alarm-testing/"><strong>Fire alarms</strong><span>Where required</span></a>
+      <a class="card" href="/services/close-out-packs/"><strong>Close-out packs</strong><span>Audit-ready</span></a>
+    </div>
+  </section>
+
+  <p><a href="/areas/bedfordshire/bedford-radius/">Back to Bedford radius</a></p>
+</BaseLayout>

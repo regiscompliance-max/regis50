@@ -1,0 +1,17 @@
+{
+  "name": "regiscompliance-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.3",
+    "@astrojs/sitemap": "^3.2.1"
+  },
+  "engines": {
+    "node": ">=18 <21"
+  }
+}

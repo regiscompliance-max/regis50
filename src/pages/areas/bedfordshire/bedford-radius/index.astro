@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import places from "../../../../data/bedford-5mi.json";
+
+const slugify = (s) =>
+  s.toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+
+const title = "Electrical compliance within 5 miles of Bedford | Regis Compliance";
+const description =
+  "EICR, emergency lighting testing and fire alarm testing (where required) delivered within 5 miles of Bedford town centre, with audit-ready close-out packs and consistent reporting.";
+---
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <h1>Bedford coverage (within ~5 miles)</h1>
+    <p>Procurement-ready inspection & testing: EICR + Emergency Lighting + Fire Alarm (where required), with clear defect schedules and close-out packs.</p>
+    <p><a class="btn" href="/contact/">Book a site survey</a></p>
+  </section>
+
+  <section>
+    <h2>Places covered</h2>
+    <div class="cards">
+      {places.map((p) => (
+        <a class="card" href={`/areas/bedfordshire/bedford-radius/${slugify(p)}/`}>{p}</a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Audit-ready close-out packs | Regis Compliance";
+const description =
+  "Structured close-out packs for EICR, emergency lighting and fire alarm testing (where required). Clear defect schedules, consistent reporting and handover documentation built for procurement and audits.";
+
+const faqs = [
+  {
+    q: "What is included in a close-out pack?",
+    a: "A structured set of deliverables designed for handover: defect schedules, test results and certification where applicable, remedial evidence (if instructed), and a consistent report format suitable for audits and compliance cycles."
+  },
+  {
+    q: "Can you provide estate-level summaries for multi-site programmes?",
+    a: "Yes. We can provide consistent site outputs plus a programme summary to help teams track status, prioritise defects and plan remedials."
+  },
+  {
+    q: "Do you align EICR, emergency lighting and fire alarm visits?",
+    a: "Where practical, yes. We can align visits to reduce disruption, while keeping reporting clearly separated and referenced for compliance records."
+  },
+  {
+    q: "How do you structure defect schedules for planned works?",
+    a: "Defects are presented clearly and consistently to support triage, budgeting and planned works. Where required, we can add scoping notes to support remedial planning."
+  },
+  {
+    q: "Can you format outputs for a client portal or FM reporting requirement?",
+    a: "Yes. Where provided, we can align headings, references and handover structure with portal upload requirements or FM reporting formats."
+  }
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Audit-ready close-out packs",
+    "provider": { "@type": "Organization", "name": "Regis Compliance", "url": "https://www.regiscompliance.com" },
+    "areaServed": ["London", "Essex", "Bedfordshire"],
+    "serviceType": ["Close-out packs", "Compliance handover documentation"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((f) => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  }
+];
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>Close-out packs that make audits easier</h1>
+    <p>
+      The difference between “a report” and a usable handover is structure. Our close-out packs are designed for
+      procurement-led environments: clear defect schedules, consistent reporting, and documentation that supports
+      audits, compliance cycles and planned works.
+    </p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <h2>Who this is for</h2>
+      <ul>
+        <li>FM providers managing estates and portfolios</li>
+        <li>Housing providers running compliance programmes</li>
+        <li>Contractors needing structured client handover</li>
+        <li>Public-sector estates requiring clear audit trails</li>
+      </ul>
+
+      <h2>Where it helps most</h2>
+      <ul>
+        <li>Multi-site programmes where consistency matters</li>
+        <li>Planned works pipelines and remedial scheduling</li>
+        <li>Portal uploads and client reporting requirements</li>
+        <li>Audit preparation and compliance governance</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>What you receive</h2>
+      <ul>
+        <li><strong>Defect schedule:</strong> clear, consistent, action-friendly format</li>
+        <li><strong>Evidence set:</strong> test results and certification where applicable</li>
+        <li><strong>Close-out structure:</strong> standard headings and references for easy review</li>
+        <li><strong>Programme summary:</strong> optional roll-up view for multi-site delivery</li>
+      </ul>
+
+      <h2>Aligned to your workflow</h2>
+      <p>If you have a preferred reporting format (portal headings, reference structure), we can align outputs so handover is clean and repeatable.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Common pack components</h2>
+    <div class="cards">
+      <div class="card"><strong>Site overview</strong><span>Scope, constraints, and reference structure</span></div>
+      <div class="card"><strong>Inspection & test records</strong><span>Results presented clearly and consistently</span></div>
+      <div class="card"><strong>Defect schedule</strong><span>Prioritised outputs for planned works</span></div>
+      <div class="card"><strong>Certificates</strong><span>Included where applicable</span></div>
+      <div class="card"><strong>Remedial close-out</strong><span>Evidence where instructed</span></div>
+      <div class="card"><strong>Programme summary</strong><span>Optional roll-up for multi-site</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related services</h2>
+    <div class="cards">
+      <a class="card" href="/services/eicr-inspections/"><strong>EICR inspections</strong><span>Consistent reporting</span></a>
+      <a class="card" href="/services/emergency-lighting-testing/"><strong>Emergency lighting</strong><span>Structured records</span></a>
+      <a class="card" href="/services/fire-alarm-testing/"><strong>Fire alarms</strong><span>Where required</span></a>
+      <a class="card" href="/services/remedial-works/"><strong>Remedials</strong><span>Aligned to defects</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQs</h2>
+    <dl class="faq">
+      {faqs.map((f) => (
+        <>
+          <dt>{f.q}</dt>
+          <dd>{f.a}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section class="cta-band">
+    <h2>Book a site survey</h2>
+    <p>Share the site type, number of locations, access constraints and reporting requirements — we’ll confirm scope and next steps.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/tender-pack/">Tender Pack</a>
+    </p>
+  </section>
+</BaseLayout>

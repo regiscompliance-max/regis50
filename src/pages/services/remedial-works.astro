@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Remedial works & certification | Regis Compliance";
+const description =
+  "Remedial works aligned to EICR, emergency lighting and fire alarm findings. Clear scope, structured close-out evidence and certification where applicable.";
+
+const faqs = [
+  { q: "Do you provide remedial quotes based on defect schedules?", a: "Yes. Where instructed, we quote remedials aligned to the defect schedule so scope and close-out evidence is traceable." },
+  { q: "Can remedials be delivered as part of a multi-site programme?", a: "Yes. We can prioritise works and plan delivery around access constraints with consistent close-out structure across sites." },
+  { q: "How is remedial close-out evidenced?", a: "We provide documentation suitable for handover: scope reference, certification where applicable, and evidence aligned to the original defect schedule." }
+];
+
+const schema = [
+  { "@context":"https://schema.org","@type":"Service","name":"Remedial works and certification","provider":{"@type":"Organization","name":"Regis Compliance","url":"https://www.regiscompliance.com"},"areaServed":["London","Essex","Bedfordshire"],"serviceType":["Remedial works","Electrical certification","Compliance close-out"] },
+  { "@context":"https://schema.org","@type":"FAQPage","mainEntity": faqs.map(f => ({ "@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}})) }
+];
+---
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="hero">
+    <h1>Remedial works aligned to compliance findings</h1>
+    <p>Where instructed, we scope and deliver remedials aligned to findings, with close-out evidence structured for audits and client handover.</p>
+    <p class="cta-row">
+      <a class="btn" href="/contact/">Book a site survey</a>
+      <a class="btn secondary" href="/services/close-out-packs/">Close-out packs</a>
+    </p>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <h2>What you get</h2>
+      <ul>
+        <li>Scope aligned to defect schedules</li>
+        <li>Planned delivery around access constraints</li>
+        <li>Certification where applicable</li>
+        <li>Close-out evidence structured for audit trails</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How we deliver</h2>
+      <ol>
+        <li><strong>Scope confirmation:</strong> agree items and evidence required.</li>
+        <li><strong>Programme plan:</strong> schedule around access and operational constraints.</li>
+        <li><strong>Delivery:</strong> planned execution with clear records.</li>
+        <li><strong>Close-out:</strong> evidence and certification aligned to the defect schedule.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>FAQs</h2>
+    <dl class="faq">
+      {faqs.map((f) => (<><dt>{f.q}</dt><dd>{f.a}</dd></>))}
+    </dl>
+  </section>
+</BaseLayout>
